@@ -2,9 +2,9 @@ Copyright (c) 2026 Stripey
 
 Scroll Walk
 
-Unofficial Fabric port of **Scroll Walk** to Minecraft 26.3.
+Unofficial Fabric port of **Scroll Walk** to Minecraft 26.4.
 
-**Scroll Walk was created by [Naw7k](https://github.com/Naw7k).** All credit for the idea and the original code goes to the original author. This port only updates the mod to work on Minecraft 26.3 with Fabric.
+**Scroll Walk was created by [Naw7k](https://github.com/Naw7k).** All credit for the idea and the original code goes to the original author. This port only updates the mod to work on Minecraft 26.4 with Fabric.
 
 - Original mod: https://modrinth.com/mod/scroll-walk
 - Original source code: https://github.com/Naw7k/Scroll-Walk
@@ -24,7 +24,7 @@ Changes in this port compared to the original 1.2:
 
 Requirements
 
-- Minecraft 26.3 with Fabric Loader
+- Minecraft 26.4 with Fabric Loader
 - Java 25
 - Fabric API, Cloth Config, Mod Menu
 
