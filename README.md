@@ -21,6 +21,11 @@ Changes in this port compared to the original 1.2:
 - Sprinting uses your normal speed, and your scroll-wheel speed returns when you stop sprinting
 - Taking damage cancels the slow walking and restores normal speed
 - A **Modifier Key** setting (Alt, Control, or Shift), so it can avoid clashing with other mods
+- Scroll to adjust creative flight speed, with configurable limits and an option to reset it on landing
+- Scroll to adjust the speed of horses, pigs, striders, boats, and Happy Ghasts when available; each has its own limits and dismount reset setting
+- Choose smooth speed adjustment or four selectable gaits for horses
+- Boat paddles and sounds, plus ridden animals' leg animations, stay in sync with adjusted movement
+- The speedometer identifies whether it is showing walking, flight, or vehicle speed
 
 Requirements
 
