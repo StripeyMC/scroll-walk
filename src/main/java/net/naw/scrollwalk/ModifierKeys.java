@@ -3,8 +3,7 @@ package net.naw.scrollwalk;
 import com.mojang.blaze3d.platform.InputConstants;
 
 // Checks whether the chosen modifier key (Alt, Control or Shift) is physically held down.
-// Minecraft 26.3 replaced GLFW with SDL, so keys are SDL scancodes:
-// left/right Control = 224/228, Shift = 225/229, Alt = 226/230.
+// Minecraft 26.3 replaced GLFW with SDL, so keys use SDL scancodes.
 public final class ModifierKeys {
     private ModifierKeys() {}
 
@@ -13,16 +12,16 @@ public final class ModifierKeys {
         int right;
         switch (key) {
             case CONTROL:
-                left = 224;
-                right = 228;
+                left = InputConstants.KEY_LCONTROL;
+                right = InputConstants.KEY_RCONTROL;
                 break;
             case SHIFT:
-                left = 225;
-                right = 229;
+                left = InputConstants.KEY_LSHIFT;
+                right = InputConstants.KEY_RSHIFT;
                 break;
             default:
-                left = 226;
-                right = 230;
+                left = InputConstants.KEY_LALT;
+                right = InputConstants.KEY_RALT;
                 break;
         }
         return InputConstants.isKeyDown(left) || InputConstants.isKeyDown(right);

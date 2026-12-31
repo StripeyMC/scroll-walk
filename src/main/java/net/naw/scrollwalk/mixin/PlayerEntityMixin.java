@@ -1,5 +1,6 @@
 package net.naw.scrollwalk.mixin;
 
+import net.naw.scrollwalk.ScrollModes;
 import net.naw.scrollwalk.ScrollWalk;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -34,6 +35,9 @@ public class PlayerEntityMixin {
         // Only handle the player you control, not other players or the integrated server
         if (player != net.minecraft.client.Minecraft.getInstance().player) return;
 
+        // Creative flight and horse speeds
+        ScrollModes.tick(player);
+
         var attribute = player.getAttribute(Attributes.MOVEMENT_SPEED);
         if (attribute == null) return;
         if (ScrollWalk.config == null || !ScrollWalk.config.modEnabled) return;
@@ -58,6 +62,7 @@ public class PlayerEntityMixin {
         if (player.hurtTime > lastHurtTime) {
             ScrollWalk.currentSpeed = 0.1;
             ScrollWalk.momentumSpeed = 0.1;
+            ScrollModes.resetMounts();
         }
         lastHurtTime = player.hurtTime;
 
@@ -99,9 +104,24 @@ public class PlayerEntityMixin {
             if (smoothKmh > 30) tempColor = 0xFF5555;
             else if (smoothKmh > 20) tempColor = 0xFFFF55;
             final int finalColor = tempColor;
-            // Display multiplier is currentSpeed * 10 so 0.1 shows as 1.0x, 0.05 shows as 0.5x etc
+            // Shows what the scroll wheel is currently controlling: walking, flight, or a vehicle
+            ScrollModes.Mode mode = ScrollModes.modeFor(player);
+            String label = "Walk";
+            // Walking: currentSpeed * 10 so 0.1 shows as 1.0x, 0.05 shows as 0.5x etc
             double displayMultiplier = ScrollWalk.currentSpeed * 10;
-            String content = String.format("Speed: %.1fx | %.1f km/h (%s)", displayMultiplier, smoothKmh, state);
+            if (mode == ScrollModes.Mode.FLIGHT) {
+                label = "Flight";
+                displayMultiplier = player.isSprinting() ? 1.0 : ScrollModes.flightMultiplier;
+                state = "Flying";
+            } else if (mode == ScrollModes.Mode.VEHICLE) {
+                ScrollModes.Kind kind = ScrollModes.ridingKind(player);
+                if (kind != null) {
+                    label = kind.label;
+                    displayMultiplier = ScrollModes.factor(kind);
+                    state = ScrollModes.stateLabel(kind);
+                }
+            }
+            String content = String.format("%s: %.1fx | %.1f km/h (%s)", label, displayMultiplier, smoothKmh, state);
             player.sendOverlayMessage(Component.literal(content).withStyle(style -> style.withColor(finalColor)));
             lastWasVisible = true;
         } else if (lastWasVisible) {

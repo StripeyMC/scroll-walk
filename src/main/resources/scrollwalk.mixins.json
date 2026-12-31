@@ -4,8 +4,12 @@
   "package": "net.naw.scrollwalk.mixin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "BoatMixin",
+    "ClientPacketListenerMixin",
+    "EntityMixin",
     "MouseMixin",
-    "PlayerEntityMixin"
+    "PlayerEntityMixin",
+    "WalkAnimationMixin"
   ],
   "injectors": {
     "defaultRequire": 1
